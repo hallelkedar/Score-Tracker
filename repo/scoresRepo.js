@@ -31,9 +31,10 @@ const baseRepo = (collection) => {
 const collection = scoresDB.collection("scores");
 export const scoresRepo = baseRepo(collection);
 
-scoresRepo.getLeaderBoard = async (game = {}) => {
-  return await collection
-    .find({ game })
+scoresRepo.getLeaderBoard = async (gameName) => {
+  const filter = gameName ? {game: gameName} : {}
+    return collection
+    .find(filter)
     .sort({ points: -1 })
     .limit(10)
     .toArray();
