@@ -2,11 +2,12 @@ import { MongoClient } from "mongodb";
 
 const client = new MongoClient(process.env.MONGO_URI)
 
-const connectToDB = (dbName) => {
+const connectToDB = async (dbName) => {
     try {
-        return await client.connect(dbName)
+        await client.connect()
+        return await client.db(dbName)
     } catch (error) {
         console.error(error)
     }
 }
-export const scoresDB = connectToDB('scores')
+export const scoresDB = await connectToDB('scores_tracks')
