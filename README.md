@@ -163,7 +163,3 @@ curl localhost:3000/leaderboard/tetris
 # View global stats
 curl localhost:3000/stats
 ```
-
-## License
-
-ISC
