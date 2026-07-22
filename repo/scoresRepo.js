@@ -61,17 +61,18 @@ scoresRepo.getPlayerProfile = async (playerName) => {
 
 scoresRepo.getStats = async () => {
   const scores = await collection.find().toArray();
-  const games = await collection.find({}, { game: 1 });
+  const games = await collection.find({}, { game: 1 }).toArray();
 
   return {
     bestScore: await collection
       .find({}, { playerName: 1, points: 1, game: 1 })
       .sort({ points: -1 })
-      .limit(1),
-    scoreCount: await collection.countDocuments(),
+      .limit(1)
+      .toArray(),
+    scoresCount: await collection.countDocuments(),
     mostPopularGame: getMostCommon(games, "game"),
     averageScore: (
-      scores.reduce((acc, score) => acc + score.points) / scores.length
+      scores.reduce((acc, score) => acc + score.points, 0) / scores.length
     ).toFixed(2),
   };
 };
